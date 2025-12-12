@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Inventor Selector</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    text-align: center;
+    padding: 40px;
+  }
+
+  select {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+  }
+
+  .inventor-box {
+    width: 850px;
+    display: flex;
+    gap: 25px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 14px;
+  }
+
+.photo {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid blue;
+    flex-shrink: 0;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .details {
+    flex: 1;
+    text-align: left;
+  }
+
+  .details h2 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .details h3 {
+    margin: 6px 0 15px;
+    font-size: 20px;
+    color: #555;
+  }
+
+  .details p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Select a Programming Language Inventor</h1>
+
+<select id="selectPerson" onchange="showPerson()">
+  <option value="">-- Select Inventor --</option>
+  <option value="ritchie">Dennis Ritchie</option>
+  <option value="stroustrup">Bjarne Stroustrup</option>
+  <option value="gosling">James Gosling</option>
+  <option value="guido">Guido van Rossum</option>
+  <option value="rasmus">Rasmus Lerdorf</option>
+  <option value="eich">Brendan Eich</option>
+  <option value="matz">Yukihiro Matsumoto</option>
+  <option value="anders">Anders Hejlsberg</option>
+  <option value="ken">Ken Thompson</option>
+  <option value="lattner">Chris Lattner</option>
+</select>
+
+<div id="output" style="display:none;">
+  <div class="inventor-box">
+      <div class="photo">
+        <img id="pPhoto" src="">
+      </div>
+      <div class="details">
+        <h2 id="pName"></h2>
+        <h3 id="pLang"></h3>
+        <p id="pDesc"></p>
+      </div>
+  </div>
+</div>
+
+<script>
+  const inventors = {
+    ritchie: {
+      photo: "images/ritchie.jpg",
+      name: "Dennis Ritchie",
+      lang: "Inventor of C Language",
+      desc: "Created the C programming language and co-developed the UNIX operating system."
+    },
+    stroustrup: {
+      photo: "images/Bjarne Stroustrup.jpg",
+      name: "Bjarne Stroustrup",
+      lang: "Inventor of C++",
+      desc: "Designed C++ by extending C with object-oriented programming features."
+    },
+    gosling: {
+      photo: "images/james gosling.jpg",
+      name: "James Gosling",
+      lang: "Inventor of Java",
+      desc: "Known as the Father of Java, used in Android, enterprise systems, and more."
+    },
+    guido: {
+      photo: "images/Guido van Rossum.jpg",
+      name: "Guido van Rossum",
+      lang: "Inventor of Python",
+      desc: "Designed Python focusing on simplicity, readability, and power. Used in AI and automation."
+    },
+    rasmus: {
+      photo: "images/rasmus lerdof.jpg",
+      name: "Rasmus Lerdorf",
+      lang: "Inventor of PHP",
+      desc: "Created PHP, which powers more than 75% of websites including Facebook and Wikipedia."
+    },
+    eich: {
+      photo: "images/Brendan Eich.jpg",
+      name: "Brendan Eich",
+      lang: "Inventor of JavaScript",
+      desc: "Created JavaScript in just 10 days. Today it is the most widely used web programming language."
+    },
+    matz: {
+      photo: "images/yukihiro Matsumoto.jpg",
+      name: "Yukihiro Matsumoto",
+      lang: "Inventor of Ruby",
+      desc: "Developed Ruby focusing on developer happiness and clean elegant syntax."
+    },
+    anders: {
+      photo: "images/Anders Hejlsberg.jpg",
+      name: "Anders Hejlsberg",
+      lang: "Inventor of C# and TypeScript",
+      desc: "Chief architect at Microsoft who built C# and later created TypeScript."
+    },
+    ken: {
+      photo: "images/Ken Thompson.jpg",
+      name: "Ken Thompson",
+      lang: "Co-Creator of Go Language",
+      desc: "Helped create the Go programming language and co-developed UNIX."
+    },
+    lattner: {
+      photo: "images/Chris Lattner.jpg",
+      name: "Chris Lattner",
+      lang: "Inventor of Swift",
+      desc: "Created the Swift programming language at Apple, widely used in iOS development."
+    }
+  };
+
+  function showPerson() {
+    const person = document.getElementById("selectPerson").value;
+
+    if (!person) {
+      document.getElementById("output").style.display = "none";
+      return;
+    }
+
+    const data = inventors[person];
+
+    document.getElementById("output").style.display = "block";
+    document.getElementById("pPhoto").src = data.photo;
+    document.getElementById("pName").innerText = data.name;
+    document.getElementById("pLang").innerText = data.lang;
+    document.getElementById("pDesc").innerText = data.desc;
+  }
+</script>
+
+</body>
+</html>
